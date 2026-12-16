@@ -1,0 +1,17 @@
+[project]
+name = "math-for-ds"
+version = "0.1.0"
+description = "파이썬과 실제 데이터·시뮬레이션으로 배우는 Step-by-Step 수학 코스 (기초 → 선형대수 · 미적분 · 고급 통계)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "marimo>=0.10.0",
+    "matplotlib>=3.9.0",
+    "numpy>=2.0.0",
+    "pandas>=2.2.0",
+    "scikit-learn>=1.5.0",
+    "scipy>=1.14.0",
+]
+
+[tool.uv]
+package = false
