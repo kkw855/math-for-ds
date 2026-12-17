@@ -85,8 +85,8 @@ flowchart TD
 - **핵심 개념**: $\sum$(합) = `sum()`, $\prod$(곱) = `math.prod()`, $\arg\max$ = `np.argmax()`, 지수($e^x$)·로그($\ln x$)의 역할(곱셈→덧셈 변환, 스케일 압축, 수치 안정성), 시그모이드·소프트맥스 함수.
 - **실제 숫자 직관**: 확률 `0.1`을 500번 곱하면 $10^{-500}$이 되어 `float64`에서 `0.0`으로 언더플로가 발생합니다. 반면 로그를 취하면 $500 \times \ln(0.1) \approx -1151.29$로 안전하게 덧셈 계산할 수 있습니다.
 - **파이썬 코딩 미션**:
-  - [ ] 수식 ↔ 파이썬 1:1 번역 치트시트 작성
-  - [ ] `float64` 언더플로·오버플로 재현 및 Log-Sum-Exp 트릭 직접 구현 (`scipy.special.logsumexp`와 비교)
+  - [x] 수식 ↔ 파이썬 1:1 번역 치트시트 작성
+  - [x] `float64` 언더플로·오버플로 재현 및 Log-Sum-Exp 트릭·안정적 Softmax 직접 구현 (`scipy.special`과 비교)
 - **실제 데이터 적용**: E-commerce 주문 금액(또는 온라인 리테일 매출) 데이터에 원본 히스토그램 vs $\log(1+x)$ 변환 후 분포 비교.
 
 ### Step 0-2. 🟢 `📐 기초 기하 › 좌표계·거리·삼각함수 (Coordinate Geometry, Distance & Trigonometry)`

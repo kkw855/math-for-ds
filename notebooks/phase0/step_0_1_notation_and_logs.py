@@ -77,6 +77,7 @@ def _(mo, np):
     mo.md(
         f"""
         **빠른 동작 확인 (`scores = {_scores.tolist()}`)**
+        - {np.exp(-10)} {2.71828 ** 4.6052}
         - `np.max(scores)` = `{_max_val}` vs `np.argmax(scores)` = `{_argmax_idx}` (`{_labels[_argmax_idx]}`)
         - `np.log(100)` (자연로그 $\\ln 100$) = `{_ln_100:.4f}` vs `np.log10(100)` = `{_log10_100:.1f}`
         - 지시함수 $\\mathbb{{I}}[s_i > 3.0]$ = `{_indicator.tolist()}` → 합계 `{int(_indicator.sum())}개`
@@ -320,7 +321,10 @@ def _(np):
         """
         x = np.asarray(x, dtype=np.float64)
         # TODO: 최댓값 m을 빼는 트릭으로 오버플로/언더플로 없는 Log-Sum-Exp를 구현하세요. (3~4줄)
-        raise NotImplementedError("미션 1: my_logsumexp를 구현해 주세요!")
+        m = np.max(x)
+        shifted = x - m
+        exp_sum = np.sum(np.exp(shifted))
+        return m + np.log(exp_sum)
 
     return (my_logsumexp,)
 
@@ -395,7 +399,7 @@ def _(mo):
 
 
 @app.cell
-def _(my_logsumexp, np):
+def _(np):
     def my_softmax(logits: np.ndarray) -> np.ndarray:
         """수치적으로 안정적인 Softmax 확률분포를 계산합니다.
 
@@ -407,8 +411,12 @@ def _(my_logsumexp, np):
         """
         z = np.asarray(logits, dtype=np.float64)
         # TODO: 오버플로/언더플로 없는 Softmax를 구현하세요. (방법 A 또는 my_logsumexp 활용)
-        _ = my_logsumexp  # 방법 B를 쓰지 않을 경우 지워도 됩니다.
-        raise NotImplementedError("미션 2: my_softmax를 구현해 주세요!")
+        # _ = my_logsumexp  # 방법 B를 쓰지 않을 경우 지워도 됩니다.
+        m = np.max(z)
+        shifted = z - m
+        exp_z = np.exp(shifted)
+        exp_sum = np.sum(exp_z)
+        return exp_z / exp_sum
 
     return (my_softmax,)
 
